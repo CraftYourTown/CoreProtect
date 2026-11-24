@@ -1,9 +1,8 @@
 package net.coreprotect.listener.world;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-
+import net.coreprotect.config.Config;
+import net.coreprotect.consumer.Queue;
+import net.coreprotect.utility.BlockUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -16,8 +15,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.StructureGrowEvent;
 
-import net.coreprotect.config.Config;
-import net.coreprotect.consumer.Queue;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public final class StructureGrowListener extends Queue implements Listener {
 
@@ -56,9 +56,13 @@ public final class StructureGrowListener extends Queue implements Listener {
                     user = player.getName();
                 }
 
-                List<BlockState> structureBlocks = new ArrayList<>(blocks);
-                structureBlocks.removeIf(replacedBlock -> replacedBlock.getY() > location.getBlockY());
-                structureBlocks.replaceAll(block -> block.getBlock().getState());
+                List<BlockState> structureBlocks = new ArrayList<>(blocks.size());
+                for (BlockState changedBlock : blocks) {
+                    BlockState original = changedBlock.getBlock().getState();
+                    if (!BlockUtils.isAir(original.getType())) {
+                        structureBlocks.add(original);
+                    }
+                }
 
                 int replacedListSize = structureBlocks.size();
                 structureBlocks.addAll(blocks);
