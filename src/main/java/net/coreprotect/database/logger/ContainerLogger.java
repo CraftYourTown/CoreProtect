@@ -88,6 +88,18 @@ public class ContainerLogger {
                         ConfigHandler.dispenserNoChange.remove(locationKey);
                     }
                 }
+                if (Queue.peekForceContainer(loggingContainerId) != null) {
+                    Queue.pollForceContainer(loggingContainerId);
+                }
+                if (capture != null) {
+                    capture.accept(new PreparedTransaction(type, faceData, location, new ItemStack[0], new ItemStack[0]));
+                }
+                oldList.remove(0);
+                ConfigHandler.oldContainer.put(loggingContainerId, oldList);
+                if (type != Material.ENDER_CHEST) {
+                    HopperTransactionUtils.consumeSnapshot(transactingChestId, loggingContainerId);
+                }
+                return;
             }
 
             ItemStack[] forceState = Queue.peekForceContainer(loggingContainerId);

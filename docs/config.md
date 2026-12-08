@@ -73,6 +73,8 @@ Secondary configuration files override the value specified in config.yml. If you
 
 ## Disabling Logging
 
+Automatic dispenser and dropper item transactions attributed to `#dispenser` are not recorded. Player interactions with their inventories are still recorded when `item-transactions` is enabled. The `dispensers` setting separately controls dispenser-caused block events.
+
 To disable logging for specific users, blocks or commands, simply do the following:
 
 1. In the CoreProtect plugin directory, create a file named `blacklist.txt`.
@@ -98,7 +100,7 @@ Notch ; User
 /help ; Help command
 minecraft:stone ; Stone blocks
 minecraft:creeper ; Creeper entity
-minecraft:shears@#dispenser ; Shears being dispensed
+minecraft:water@#dispenser ; Dispenser-caused water changes
 ```
 
 

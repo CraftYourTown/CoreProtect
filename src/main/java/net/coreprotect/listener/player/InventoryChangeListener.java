@@ -91,10 +91,20 @@ public final class InventoryChangeListener implements Listener {
         if (after == null) {
             return;
         }
-        if (ItemUtils.compareContainers(before, after)) {
-            if ("#dispenser".equals(user) && Config.getConfig(location.getWorld()).DUPLICATE_SUPPRESSION) {
-                ContainerLogger.recordDispenserUnchanged(location);
+        if ("#dispenser".equals(user)) {
+            if (ItemUtils.compareContainers(before, after)) {
+                if (Config.getConfig(location.getWorld()).DUPLICATE_SUPPRESSION) {
+                    ContainerLogger.recordDispenserUnchanged(location);
+                }
             }
+            else {
+                String key = HopperTransactionUtils.getTransactionId(location);
+                ConfigHandler.dispenserPending.remove(key);
+                ConfigHandler.dispenserNoChange.remove(key);
+            }
+            return;
+        }
+        if (ItemUtils.compareContainers(before, after)) {
             return;
         }
         ContainerTransactionDispatcher.submit(user, type, location, () -> queueContainerTransaction(user, location, type, before, after));

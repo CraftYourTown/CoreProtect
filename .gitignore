@@ -53,7 +53,10 @@ nbproject
 
 target
 dependency-reduced-pom.xml
-src/test
+/src/test/**
+!/src/test/**/
+!/src/test/java/net/coreprotect/listener/player/DispenserCaptureTest.java
+!/src/test/java/net/coreprotect/database/logger/DispenserTransactionTest.java
 maven_output.txt
 
 # Wrapper files
