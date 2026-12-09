@@ -81,7 +81,7 @@ public class CommandHandler implements CommandExecutor {
             else if (user.hasPermission("coreprotect.reload") && corecommand.equals("reload")) {
                 permission = true;
             }
-            else if (user.hasPermission("coreprotect.status") && (corecommand.equals("status") || corecommand.equals("stats") || corecommand.equals("version"))) {
+            else if (user.hasPermission("coreprotect.status") && (corecommand.equals("status") || corecommand.equals("stats") || corecommand.equals("version") || corecommand.equals("queue"))) {
                 permission = true;
             }
             else if (user.hasPermission("coreprotect.consumer") && corecommand.equals("consumer")) {
@@ -126,6 +126,9 @@ public class CommandHandler implements CommandExecutor {
             }
             else if (corecommand.equals("status") || corecommand.equals("stats") || corecommand.equals("version")) {
                 StatusCommand.runCommand(user, permission, argumentArray);
+            }
+            else if (corecommand.equals("queue")) {
+                QueueCommand.runCommand(user, permission, argumentArray);
             }
             else if (corecommand.equals("reload")) {
                 ReloadCommand.runCommand(user, permission, argumentArray);

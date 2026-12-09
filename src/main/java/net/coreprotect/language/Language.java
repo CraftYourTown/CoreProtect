@@ -120,6 +120,7 @@ public class Language {
         phrases.put(Phrase.HELP_PURGE_6, "Keep entity kills of these types.");
         phrases.put(Phrase.HELP_PURGE_7, "Only purge entity kills.");
         phrases.put(Phrase.HELP_PURGE_COMMAND, "Delete old block data.");
+        phrases.put(Phrase.HELP_QUEUE_COMMAND, "View pending queue records by type.");
         phrases.put(Phrase.HELP_RADIUS_1, "Specify a radius area.");
         phrases.put(Phrase.HELP_RADIUS_2, "Examples: [r:10] (Only make changes within 10 blocks of you)");
         phrases.put(Phrase.HELP_RELOAD_COMMAND, "Reloads the configuration file.");
@@ -227,6 +228,10 @@ public class Language {
         phrases.put(Phrase.PURGE_ROWS, "{0} {row|rows} of data deleted.");
         phrases.put(Phrase.PURGE_STARTED, "Data purge started on \"{0}\".");
         phrases.put(Phrase.PURGE_SUCCESS, "Data purge successful.");
+        phrases.put(Phrase.QUEUE_EMPTY, "The queue is empty.");
+        phrases.put(Phrase.QUEUE_HEADER, "CoreProtect queue ({0}/{1})");
+        phrases.put(Phrase.QUEUE_MORE, "Use {0} for more.");
+        phrases.put(Phrase.QUEUE_PENDING, "Pending records (including in-flight): {0}");
         phrases.put(Phrase.RAM_STATS, "{0} GiB / {1} GiB RAM");
         phrases.put(Phrase.RELOAD_STARTED, "Reloading configuration - please wait.");
         phrases.put(Phrase.RELOAD_FAILED, "Database reload failed. Please try again.");

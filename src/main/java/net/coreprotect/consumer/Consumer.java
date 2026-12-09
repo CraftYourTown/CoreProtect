@@ -141,6 +141,7 @@ public class Consumer extends Process implements Runnable, Thread.UncaughtExcept
         backgroundPurgePausesPersistence = false;
         resetPreparationFailures();
         DuckDBRecovery.reset();
+        QueueCounts.reset();
         Consumer.consumer.put(0, new ArrayList<>());
         Consumer.consumer.put(1, new ArrayList<>());
         Consumer.consumer_id.put(0, new Integer[] { 0, 0 });

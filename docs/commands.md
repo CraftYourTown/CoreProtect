@@ -15,6 +15,7 @@ ___
 | [/co purge](#co-purge) | Delete old block data |
 | [/co reload](#co-reload) | Reload the configuration file |
 | [/co status](#co-status) | View the plugin status |
+| [/co queue](#co-queue) | View pending queue records by type |
 | [/co consumer](#co-consumer) | Toggle consumer processing |
 | [/co migrate-db](#co-migrate-db) | Migrate between database backends |
 
@@ -143,6 +144,14 @@ ___
 
 ### /co status
 Displays the plugin status and version information.
+___
+
+### /co queue
+Shows pending consumer records by type, sorted by count. Use `/co queue [page]` to see additional types. Requires `coreprotect.status` and works from the console or in-game.
+
+Counts include both queue buffers and records being processed, including records in transactions that have not yet been released. They are a live, approximate snapshot; records may contain multiple database rows, particularly rollback updates. Reservations not yet published are not included. The command displays record counts, not the contents of individual events.
+
+The counters start when the plugin starts. Queued records are held in memory, so drain the existing queue before restarting to install an update; an undrained queue can be lost when the server stops.
 ___
 
 ### /co consumer

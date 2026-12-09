@@ -26,6 +26,7 @@ import net.coreprotect.config.Config;
 import net.coreprotect.config.ConfigHandler;
 import net.coreprotect.consumer.Consumer;
 import net.coreprotect.consumer.Queue;
+import net.coreprotect.consumer.QueueCounts;
 import net.coreprotect.consumer.QueuePayload;
 import net.coreprotect.database.ConsumerEntitySpawnUpdates;
 import net.coreprotect.database.ConsumerWriteBatch;
@@ -1071,6 +1072,7 @@ public class Process {
             Integer id = (Integer) data[0];
             discardConsumerData(users, consumerObject, id, (int) data[1]);
             consumerData.set(index, null);
+            QueueCounts.remove(data);
         }
     }
 
@@ -1083,6 +1085,7 @@ public class Process {
         synchronized (Queue.class) {
             consumerData.remove(failedIndex);
         }
+        QueueCounts.remove(failedEvent);
         eventFailures.remove(failedEvent);
         transactionFailures.remove(failedEvent);
         Set<Integer> failedIds;

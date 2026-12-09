@@ -144,6 +144,7 @@ public class Queue {
             else {
                 Consumer.consumer.get(currentConsumer).add(data);
             }
+            QueueCounts.add((int) data[1], 1);
             published = true;
         }
         finally {
@@ -651,6 +652,8 @@ public class Queue {
                 Consumer.consumerObjects.get(currentConsumer).put(consumerId, update);
             }
             Consumer.consumer.get(currentConsumer).addAll(0, records);
+            QueueCounts.add(Process.ENTITY_CONTAINER_TRANSITION_UPDATE, containerRetries.size());
+            QueueCounts.add(Process.ENTITY_SPAWN_UPDATE, spawnRetries.size());
             published = true;
         }
         finally {
@@ -702,6 +705,7 @@ public class Queue {
                 Consumer.consumerObjects.get(currentConsumer).put(consumerId, payload);
             }
             Consumer.consumer.get(currentConsumer).addAll(records);
+            QueueCounts.add(table, recordCount);
             published = true;
         }
         finally {

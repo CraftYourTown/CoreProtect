@@ -68,6 +68,9 @@ public class HelpCommand {
                 else if (helpcommand.equals("status") || helpcommand.equals("stats") || helpcommand.equals("version")) {
                     Chat.sendMessage(player, Color.DARK_AQUA + root + " status " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_STATUS));
                 }
+                else if (helpcommand.equals("queue")) {
+                    Chat.sendMessage(player, Color.DARK_AQUA + root + " queue [page] " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_QUEUE_COMMAND));
+                }
                 else if (helpcommand.equals("teleport") || helpcommand.equals("tp")) {
                     Chat.sendMessage(player, Color.DARK_AQUA + root + " teleport <world> <x> <y> <z> " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_TELEPORT));
                 }
@@ -119,6 +122,9 @@ public class HelpCommand {
                 Chat.sendMessage(player, Color.DARK_AQUA + root + " " + Color.GREY + "purge " + Color.DARK_AQUA + "<params> " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_PURGE_COMMAND));
                 Chat.sendMessage(player, Color.DARK_AQUA + root + " " + Color.GREY + "reload " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_RELOAD_COMMAND));
                 Chat.sendMessage(player, Color.DARK_AQUA + root + " " + Color.GREY + "status " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_STATUS_COMMAND));
+                if (player.hasPermission("coreprotect.status")) {
+                    Chat.sendMessage(player, Color.DARK_AQUA + root + " " + Color.GREY + "queue [page] " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_QUEUE_COMMAND));
+                }
             }
         }
         else {

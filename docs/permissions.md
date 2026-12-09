@@ -34,7 +34,7 @@ The following permissions can be used to restrict functionality within the plugi
   Allows access to the CoreProtect reload command.  
   &nbsp;
 * **coreprotect.status** *(default: op)*  
-  Allows access to the CoreProtect status command.  
+  Allows access to the CoreProtect status and queue commands.
   &nbsp;
 * **coreprotect.consumer** *(default: op)*  
   Allows access to the CoreProtect consumer command.  
